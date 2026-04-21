@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poulls | Eco-Friendly Real Estate</title>
+    <style>
+        /* Base Styles & Variables */
+        :root {
+            --primary: #2d5a27;
+            --primary-light: #4a8c43;
+            --accent: #a3ccab;
+            --bg-light: #f4f9f4;
+            --white: #ffffff;
+            --text-dark: #1a2e1a;
+            --text-gray: #5a6b5a;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --radius: 12px;
+            --radius-full: 50px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-icon {
+            width: 24px;
+            height: 24px;
+            background: var(--primary);
+            border-radius: 6px 0 6px 0;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-gray);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .search-icon-btn {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--text-gray);
+            border-radius: 50%;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .search-icon-btn::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            height: 8px;
+            background: var(--text-gray);
+            bottom: -5px;
+            right: -3px;
+            transform: rotate(-45deg);
+        }
+
+        .btn-started {
+            background: var(--primary);
+            color: var(--white);
+            padding: 10px 24px;
+            border-radius: var(--radius-full);
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.2s, background 0.3s;
+        }
+
+        .btn-started:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 85vh;
+            background: linear-gradient(135deg, #e0eee0 0%, #a3ccab 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .badge {
+            background: rgba(255, 255, 255, 0.6);
+            padding: 6px 16px;
+            border-radius: var(--radius-full);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            max-width: 800px;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+
+        /* Search Bar */
+        .search-bar-container {
+            width: 100%;
+            max-width: 900px;
+            margin: -45px auto 0;
+            position: relative;
+            z-index: 10;
+            padding: 0 20px;
+        }
+
+        .search-bar {
+            background: var(--white);
+            padding: 15px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr auto;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .input-mock {
+            padding: 10px 15px;
+            border-right: 1px solid #eee;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-mock:last-of-type { border-right: none; }
+
+        .label-small {
+            font-size: 0.7rem;
+            color: var(--text-gray);
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .value-text {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .btn-search {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Featured Section */
+        .featured {
+            padding: 100px 8%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .img-placeholder {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(45deg, #2d5a27, #a3ccab);
+            border-radius: var(--radius);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .img-placeholder::after {
+            content: '';
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            top: -50px;
+            right: -50px;
+        }
+
+        .featured-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            margin-top: 25px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 700;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 4px;
+        }
+
+        /* Cards Section */
+        .cards-section {
+            padding: 60px 8% 100px;
+            background: #fdfdfd;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card-img {
+            height: 200px;
+            width: 100%;
+            background: linear-gradient(to bottom right, #eef2ee, #cbdccb);
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            margin-bottom: 20px;
+        }
+
+        .card-btn {
+            display: block;
+            text-align: center;
+            background: var(--bg-light);
+            color: var(--primary);
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px;
+            text-align: center;
+            border-top: 1px solid #eef2ee;
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links, .btn-started { display: none; }
+            .featured { grid-template-columns: 1fr; text-align: center; }
+            .search-bar { grid-template-columns: 1fr; }
+            .input-mock { border-right: none; border-bottom: 1px solid #eee; }
+            .hero h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">
+            <div class="logo-icon"></div>
+            Poulls
+        </div>
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Find</a></li>
+            <li><a href="#">Real Estate</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><div class="search-icon-btn"></div></li>
+        </ul>
+        <a href="#" class="btn-started">Get Started</a>
+    </nav>
+
+    <section class="hero">
+        <div class="badge">Carbon Neutral Living</div>
+        <h1>Find Eco-Friendly Homes Easily</h1>
+        <p>Discover sustainable living spaces that respect the planet without compromising on luxury or modern comfort.</p>
+        <a href="#" class="btn-started" style="padding: 15px 40px;">Browse Listings</a>
+    </section>
+
+    <div class="search-bar-container">
+        <div class="search-bar">
+            <div class="input-mock">
+                <span class="label-small">Location</span>
+                <span class="value-text">Portland, Oregon</span>
+            </div>
+            <div class="input-mock">
+                <span class="label-small">Property Type</span>
+                <span class="value-text">Solar Passive Home</span>
+            </div>
+            <div class="input-mock">
+                <span class="label-small">Price Range</span>
+                <span class="value-text">$400k - $800k</span>
+            </div>
+            <button class="btn-search">Search Now</button>
+        </div>
+    </div>
+
+    <section class="featured">
+        <div class="img-placeholder"></div>
+        <div class="featured-content">
+            <h2>Modern design meets sustainable materials.</h2>
+            <p>Our homes utilize recycled materials, smart energy systems, and vertical gardens to ensure your footprint is as small as possible while your lifestyle remains grand.</p>
+            <a href="#" class="btn-secondary">Learn about our process →</a>
+        </div>
+    </section>
+
+    <section class="cards-section">
+        <div class="section-title">
+            <h2>Trending Eco-Properties</h2>
+        </div>
+        <div class="card-grid">
+            <div class="card">
+                <div class="card-img" style="background: linear-gradient(135deg, #8ba888, #2d5a27);"></div>
+                <h3>The Ivy Retreat</h3>
+                <p>Fully powered by geothermal energy with a built-in rainwater harvesting system.</p>
+                <a href="#" class="card-btn">View Details</a>
+            </div>
+            <div class="card">
+                <div class="card-img" style="background: linear-gradient(135deg, #a3ccab, #4a8c43);"></div>
+                <h3>Solaris Villa</h3>
+                <p>Triple-glazed windows and solar roof tiles located in the heart of the valley.</p>
+                <a href="#" class="card-btn">View Details</a>
+            </div>
+            <div class="card">
+                <div class="card-img" style="background: linear-gradient(135deg, #cbdccb, #5a6b5a);"></div>
+                <h3>Timber Loft</h3>
+                <p>Crafted from reclaimed local timber with high-efficiency insulation.</p>
+                <a href="#" class="card-btn">View Details</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Poulls Sustainable Real Estate. Built for a greener future.</p>
+    </footer>
+
+</body>
+</html>
